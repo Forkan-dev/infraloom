@@ -502,3 +502,48 @@ textarea.input { resize: vertical; }
 .logo-on-dark { display: none; }
 [data-theme="dark"] .logo-on-dark { display: block; }
 [data-theme="dark"] .logo-on-light { display: none; }
+
+/* ── Laptops ───────────────────────────────────────────────
+   Laptops show the desktop layout, so the shared tokens scale with
+   screen width instead of switching to a mobile layout.
+   · 13" and smaller laptops: 1024px – 1471px (MacBook Air 13 = 1470,
+     MacBook Pro 13 = 1440, 13" default look = 1280, 1366 laptops)
+   · 14" laptops: 1472px – 1639px (MacBook Pro 14 = 1512, 1536 laptops)
+   · 15" / 16" laptops: 1640px – 1919px (MacBook Air 15 = 1710,
+     MacBook Pro 16 = 1728, 1920 laptops)
+   · 1920px and wider uses the desktop values in :root. */
+
+@media (min-width: 1024px) and (max-width: 1471px) {
+  :root {
+    --gutter: 28px;
+    --container: 1180px;
+    --block-max: 1360px;
+  }
+  .section { padding: 84px 0; }
+  .section-tight { padding: 56px 0; }
+  .section-head { margin-bottom: 40px; }
+  .page-hero { padding: 168px 0 80px !important; }
+}
+
+@media (min-width: 1472px) and (max-width: 1639px) {
+  :root {
+    --gutter: 32px;
+    --container: 1240px;
+    --block-max: 1400px;
+  }
+  .section { padding: 96px 0; }
+  .section-tight { padding: 64px 0; }
+  .section-head { margin-bottom: 44px; }
+  .page-hero { padding: 176px 0 84px !important; }
+}
+
+@media (min-width: 1640px) and (max-width: 1919px) {
+  :root {
+    --gutter: 36px;
+    --container: 1280px;
+    --block-max: 1440px;
+  }
+  .section { padding: 104px 0; }
+  .section-tight { padding: 68px 0; }
+  .page-hero { padding: 184px 0 90px !important; }
+}

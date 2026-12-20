@@ -60,6 +60,14 @@ export function Navbar() {
         .nav {
           position: fixed; top: var(--nav-top); left: var(--block-inset); right: var(--block-inset); z-index: 100;
         }
+        /* laptop and desktop: sit 16px inside the hero block on each side, so the bar stays
+           slightly narrower than the hero block. Wide screens keep the --block-max cap. */
+        @media (min-width: 1024px) {
+          .nav {
+            left: calc(max(var(--block-inset), calc((100% - var(--container)) / 4)) + 16px);
+            right: calc(max(var(--block-inset), calc((100% - var(--container)) / 4)) + 16px);
+          }
+        }
         .nav .nav-inner {
           display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px;
           max-width: var(--block-max); padding: 0 10px 0 24px;
